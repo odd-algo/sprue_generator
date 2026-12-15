@@ -48,8 +48,8 @@ def compute_sizing(
 
     # Sprue diameter: ~25% of object width, or volume-based, whichever is larger
     casting_weight_g = total_volume_mm3 * 1e-3 * metal_density
-    sprue_d_volume = 1.5 * math.sqrt(max(0.001, casting_weight_g / metal_density))
-    sprue_d_proportional = characteristic * 0.25
+    sprue_d_volume = 1.0 * math.sqrt(max(0.001, casting_weight_g / metal_density))
+    sprue_d_proportional = characteristic * 0.15
     sprue_d = max(sprue_d_volume, sprue_d_proportional)
 
     # Taper: 15% wider at top
@@ -57,11 +57,11 @@ def compute_sizing(
     sprue_d_bottom = sprue_d
 
     # Sprue height: just tall enough above the runner for the cup
-    sprue_height = sprue_d * 2.0
+    sprue_height = sprue_d * 1.0
 
-    # Runner: 70% of sprue diameter, length ~ half object width
+    # Runner: 70% of sprue diameter, length ~ quarter object width
     runner_d = sprue_d * 0.7
-    runner_length = max(w * 0.75, sprue_d * 1.75)
+    runner_length = max(w * 0.5, sprue_d * 1.25)
 
     # Gate: choke area from runner
     runner_area = math.pi * (runner_d / 2) ** 2

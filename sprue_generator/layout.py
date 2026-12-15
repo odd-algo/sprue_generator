@@ -12,8 +12,17 @@ def compute_radial_positions(
     analyses: list[MeshAnalysis],
     sizing: TreeSizing,
     clearance: float | None = None,
+    runner_z: float = 0.0,
+    angle_offset: float = 0.0,
 ) -> list[dict]:
     """Compute position and orientation for each object around the sprue.
+
+    Args:
+        analyses: List of MeshAnalysis for this tier.
+        sizing: Tree sizing parameters.
+        clearance: Minimum clearance between objects.
+        runner_z: Z height where runners connect to the sprue for this tier.
+        angle_offset: Radial angle offset in radians (to stagger tiers).
 
     Returns list of dicts with keys:
         - 'angle': radial angle in radians
@@ -23,14 +32,11 @@ def compute_radial_positions(
         - 'analysis': the MeshAnalysis
     """
     n = len(analyses)
-    angles = np.linspace(0, 2 * np.pi, n, endpoint=False)
+    angles = np.linspace(0, 2 * np.pi, n, endpoint=False) + angle_offset
 
     sprue_radius = sizing.sprue_diameter_top / 2
     if clearance is None:
         clearance = sizing.runner_diameter
-
-    # Runner connects at the bottom of the sprue (z=0)
-    runner_z = 0.0
 
     positions = []
     for i, (angle, analysis) in enumerate(zip(angles, analyses)):
