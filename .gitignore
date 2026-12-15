@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+*.egg-info/
+.DS_Store
+
+# Default CLI output; 114 MB here, over GitHub's 100 MB file limit
+sprue_tree.obj
